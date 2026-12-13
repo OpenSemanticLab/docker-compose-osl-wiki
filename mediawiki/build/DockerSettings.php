@@ -634,8 +634,10 @@ wfLoadExtension( 'MwJson' );
 $wgMwJsonSlotRenderResultTransformation = [
     "enabled" => true,
 ];
-## MwJson rendering, shipped at the safe end. Each one is a separate opt-in.
-$wgMwJsonRenderer = 'lua'; #'php' renders header/footer in the extension: faster, and one implementation instead of two
+## MwJson rendering. The flags below ship at the safe end, each a separate opt-in.
+# $wgMwJsonRenderer defaults to 'php' in the extension: the header/footer
+# pipeline runs in PHP rather than Module:MwJson. Set it to 'lua' here to
+# roll back; Module:Entity dispatches on it, so no page edits are needed.
 $wgMwJsonResolveLinkLabels = true; #link labels from the store, instead of one template call per link
 $wgMwJsonBypassLegacyTemplates = false; #true renders recognised legacy eval_templates natively, skipping the wikitext round trip
 $wgMwJsonRegisterSlotDependencies = false; #true refreshes the pages below a category when its schema changes, instead of leaving them stale until purged
